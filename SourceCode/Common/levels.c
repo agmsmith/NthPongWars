@@ -496,7 +496,15 @@ bool KeywordTextOnScreen(void)
   SoundUpdateIfNeeded();
 
   char *pText = (char *) StockTextMessages(g_TempBuffer); /* Takes a while. */
-  vdp_waitVDPReadyInt(); /* Avoids scrambling text, but makes it so slow! */
+  SoundUpdateIfNeeded(); /* After this, vdpIsReady is zero for a while. */
+
+  /* Wait for the start of a video frame blank.  So that the text doesn't get
+     mangled while writing to the screen.  But don't reset vdpIsReady like
+     vdp_waitVDPReadyInt() does since that messes up SoundUpdateIfNeeded() and
+     the sound then lags. */
+  while (vdpIsReady < 3)
+    ; /* Busy wait for the next frame start, plus a bit to match music speed. */
+
   vdp_printJustified(
     pText, sNumericArgumentsDecoded[2], sNumericArgumentsDecoded[3]);
 

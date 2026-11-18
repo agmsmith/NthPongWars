@@ -243,11 +243,12 @@ FileHandleType OpenDataFile(const char *fileNameBase, const char *extension,
     /* Try Alex's web server.  Hopefully the Internet Adapter will read it once
        and then cache it.  Need HTTP, not HTTPS.  Cache isn't that fast; it
        tries to read it each time the file is used to see if the file has
-       changed, then uses the local cached data. */
-    "http://www.agmsmith.ca/NTHPONG/",
+       changed, then uses the local cached data.  Even if the web server sends
+       cache control headers saying it expires tomorrow. */
+    "http://www.agmsmith.ca/NTHPONGWARS/",
 
     /* Try the mirror of Alex's web server. */
-    "http://web.ncf.ca/au829/NTHPONG/",
+    "http://web.ncf.ca/au829/NTHPONGWARS/",
 
     /* End of list marker. */
     NULL
@@ -366,14 +367,15 @@ ErrorExit:
 
 /* This is best called after every lengthy operation, like opening a file.
    We could do music updates in an interrupt, but that can be a bit tricky.
+   Returns with vdpIsReady zero, for a little while.
 */
 void SoundUpdateIfNeeded(void)
 {
 #ifdef NABU_H
-  if (vdpIsReady) /* A frame time has gone by. */
+  if (vdpIsReady) /* Enough time has gone by. */
   {
-    vdpIsReady = 0;
     CSFX_play(); /* Update sound hardware with current tune data. */
+    vdpIsReady = 0; /* Do after, in case the sound update takes too long. */
   }
 #endif /* NABU_H */
 }

@@ -18,11 +18,13 @@ PlayTimeout: 8
 RemovePlayers:
 DesiredPlayerCount: 0
 
-# Set default physics behaviour.
+# Set default physics behaviour.  Once you change these values, they stay
+# changed, thus the need to reset them in the title level.
 PhysicsFrictionSpeed: 13
 PhysicsFrictionShift: 7
 PhysicsSeparatePlayersSpeed: 6
 PhysicsMoreStepsSpeed: 16
 PhysicsTurnRate: 8
+TargetHitDistance: 8
 TileAgeFeature: 1
 

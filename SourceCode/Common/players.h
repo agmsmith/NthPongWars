@@ -524,6 +524,13 @@ extern uint8_t g_PhysicsStepSizeLimit;
 extern uint8_t g_PhysicsTurnRate;
 extern fx g_TurnRateFx; /* Same value in pixels per frame. */
 
+/* If targeting a tile or another player in the AI code, this distance or
+   less between their centres means the target has been achieved and the AI
+  can move on to another instruction. */
+extern int16_t g_TargetHitDistance;
+
+/******************************************************************************/
+
 extern void InitialisePlayers(void);
 /* Set up the initial player data, mostly colours and animations. */
 

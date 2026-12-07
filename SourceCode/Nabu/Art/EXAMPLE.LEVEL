@@ -352,6 +352,16 @@ PhysicsMoreStepsSpeed: 16
 # all the time.  A good rate is 1.5 pixels, so 6 quarter pixels.
 PhysicsTurnRate: 6
 
+# If targeting a tile or another player in the AI code, this distance or
+# less between their centres means the target has been achieved and the AI
+# can move on to another instruction.  Typically for players that are 4 pixels
+# in radius, 8 is the hit distance.  However, if the players are moving fast
+# and there is little friction (like in the Classic Pong Wars level), they may
+# miss the target and turn around and effectively be in orbit.  So increase
+# this to cut down on the orbit problem.  Can be negative to never hit, or very
+# large to always hit.
+TargetHitDistance: 8
+
 # Turn on or off tile aging.  Tile age on means tiles have eight states with
 # the last one being fully solid.  Also they need more bounces against them to
 # be destroyed.  1 for tiles with ages, 0 for simple on or off tiles (mostly

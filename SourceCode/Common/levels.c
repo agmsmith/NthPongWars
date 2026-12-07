@@ -1041,6 +1041,18 @@ bool KeywordPhysicsTurnRate(void)
 }
 
 
+/* How close does the player have to be to a target to have reached it?
+*/
+bool KeywordTargetHitDistance(void)
+{
+  if (!LevelReadNumericArguments(1))
+    return false;
+
+  g_TargetHitDistance = sNumericArgumentsDecoded[0];
+  return true;
+}
+
+
 /* Do we have tiles which have multiple ages, getting more solid as they are
    passed over?
 */
@@ -1101,6 +1113,7 @@ static struct KeyWordCallStruct kKeywordFunctionTable[] = {
   {"PhysicsSeparatePlayersSpeed", KeywordPhysicsSeparatePlayersSpeed},
   {"PhysicsMoreStepsSpeed", KeywordPhysicsMoreStepsSpeed},
   {"PhysicsTurnRate", KeywordPhysicsTurnRate},
+  {"TargetHitDistance", KeywordTargetHitDistance},
   {"TileAgeFeature", KeywordTileAgeFeature},
   {"RemovePlayers", KeywordRemovePlayers},
   {NULL, NULL}

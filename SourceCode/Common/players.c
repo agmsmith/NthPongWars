@@ -78,6 +78,8 @@ uint8_t g_PhysicsStepSizeLimit = 16;
 uint8_t g_PhysicsTurnRate = 6;
 fx g_TurnRateFx;
 
+int16_t g_TargetHitDistance = 8;
+
 bool g_scroll_to_follow_player = false;
 
 uint8_t g_KeyboardFakeJoystickStatus;
@@ -141,34 +143,34 @@ target_list_item_record g_target_list[] = {
   {7 * 8, TARGET_CODE_POWER_UP}, /* Divert up to 7 tiles away for power-ups. */
   {5, TARGET_CODE_DELAY}, /* Delay 1 second to hound them. */
   {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-  {40, TARGET_CODE_GOTO},
-/* Instruction 60 */ {8, TARGET_CODE_SPEED}, /* Go slow. */
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+/* Instruction 60  Classic Pong Bounce */ {8, TARGET_CODE_SPEED}, /* Go slow. */
   {50, TARGET_CODE_POWER_UP}, /* Get middling distance power-ups. */
-  {0, TARGET_CODE_STEER}, /* Steer to your own corner. */
+  {0, TARGET_CODE_STEER}, /* Home square for the player. */
+  {11, 11}, /* Steer to screen centre.  Hopefully makes for a diagonal path. */
+  {99, TARGET_CODE_STEER}, /* Just bounce around, no steering, no power-ups. */
   {0, TARGET_CODE_POWER_UP}, /* Don't chase power-ups. */
-  {11, 11}, /* Head to center of board, makes for a diagonal movement. */
-  {99, TARGET_CODE_STEER}, /* Just bounce around, no steering, no power-ups. */
   {27, TARGET_CODE_SPEED}, /* Faster speed, loose 32 physics needed. */
-  {200, TARGET_CODE_DELAY}, /* Delay a while for idle bouncing. */
-  {8, TARGET_CODE_SPEED}, /* Go slow. */
-  {50, TARGET_CODE_POWER_UP}, /* Get middling distance power-ups. */
-  {2, TARGET_CODE_STEER}, /* Steer to opposite corner. */
-  {0, TARGET_CODE_POWER_UP}, /* Don't chase power-ups, much. */
-  {11, 11}, /* Head to center of board, makes for a diagonal movement. */
-  {99, TARGET_CODE_STEER}, /* Just bounce around, no steering, no power-ups. */
-  {27, TARGET_CODE_SPEED}, /* Faster speed, loose 32 physics needed. */
-  {200, TARGET_CODE_DELAY}, /* Delay a while for idle bouncing. */
+  {100, TARGET_CODE_DELAY}, /* Delay a while for idle bouncing. */
   {60, TARGET_CODE_GOTO},
-  {60, TARGET_CODE_GOTO},
-  {60, TARGET_CODE_GOTO},
-  {60, TARGET_CODE_GOTO},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
+  {0, TARGET_CODE_NONE},
 /* Instruction 80 */ {8, TARGET_CODE_SPEED}, /* Go below friction speed. */
   {0, TARGET_CODE_POWER_UP}, /* Don't chase power-ups. */
   {99, TARGET_CODE_STEER}, /* Just bounce around, no steering, no power-ups. */
@@ -910,8 +912,7 @@ static void BrainUpdateJoystick(player_pointer pPlayer)
       }
     }
 
-    if (pPlayer->brain_info.algo.target_distance >
-    PLAYER_PIXEL_DIAMETER_NORMAL &&
+    if (pPlayer->brain_info.algo.target_distance > g_TargetHitDistance &&
     pPlayer->brain_info.algo.stuck_time_remaining != 0)
     {
       /* Not yet close enough to the target.  Continue hunting using same
